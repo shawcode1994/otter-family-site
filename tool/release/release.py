@@ -32,7 +32,7 @@ mimetypes.add_type("image/webp", ".webp")
 mimetypes.add_type("text/vtt", ".vtt")
 
 CONFIG = ROOT / "family.json"
-REPO = "ShaoAsher/otter-family-site"  # 官网仓；安装包海外镜像仍挂这里的 Release
+REPO = "shawcode1994/otter-family-site"  # 官网仓；安装包海外镜像仍挂这里的 Release
 
 
 def load():

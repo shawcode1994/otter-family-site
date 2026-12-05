@@ -25,7 +25,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 CONFIG = ROOT / "family.json"
-REPO = "ShaoAsher/otter-family-site"
+REPO = "shawcode1994/otter-family-site"
 WAIT_MIN = 35
 POLL_SEC = 12
 

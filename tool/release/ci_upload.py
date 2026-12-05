@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REPO = "ShaoAsher/otter-family-site"
+REPO = "shawcode1994/otter-family-site"
 
 
 def main(argv):

@@ -274,8 +274,8 @@ def apply_family_urls(fam: dict, version: str, build: str) -> None:
     ]
     fam["family"]["releases"] = {
         "cn": f"{BUCKET_BASE}/library/release/{{app}}/v{{version}}/{{file}}",
-        "global": "https://github.com/ShaoAsher/otter-family-site/releases/download/{app}-v{version}/{file}",
-        "page": "https://github.com/ShaoAsher/otter-family-site/releases/tag/{app}-v{version}",
+        "global": "https://github.com/shawcode1994/otter-family-site/releases/download/{app}-v{version}/{file}",
+        "page": "https://github.com/shawcode1994/otter-family-site/releases/tag/{app}-v{version}",
     }
     fam["family"].pop("libraryManifest", None)
     for app, meta in fam["apps"].items():

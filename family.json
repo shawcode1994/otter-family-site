@@ -16,8 +16,8 @@
     ],
     "releases": {
       "cn": "https://otter.oss-cn-beijing.aliyuncs.com/library/release/{app}/v{version}/{file}",
-      "global": "https://github.com/ShaoAsher/otter-family-site/releases/download/{app}-v{version}/{file}",
-      "page": "https://github.com/ShaoAsher/otter-family-site/releases/tag/{app}-v{version}"
+      "global": "https://github.com/shawcode1994/otter-family-site/releases/download/{app}-v{version}/{file}",
+      "page": "https://github.com/shawcode1994/otter-family-site/releases/tag/{app}-v{version}"
     },
     "libraryVersion": "3.1.0",
     "libraryBuild": "32",
@@ -247,7 +247,7 @@
         "macos",
         "ios"
       ],
-      "site": "https://shaoasher.github.io/otter-link/",
+      "site": "https://shawcode1994.github.io/otter-link/",
       "demo": null,
       "icon": "https://otter.oss-cn-beijing.aliyuncs.com/library/otter-link/icon.png",
       "colors": [

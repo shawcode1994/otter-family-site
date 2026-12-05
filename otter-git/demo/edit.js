@@ -168,7 +168,7 @@ function edDirty(on,msg){const st=document.getElementById('edSt');if(!st)return;
 function selectEnd(inp){inp.focus();inp.select()}
 
 /* ── 仓库设置：远程地址原地编辑 ── */
-const RMT=[['origin','https://github.com/ShaoAsher/otter-git.git'],['upstream','git@gitee.com:shaw/otter-git.git']];
+const RMT=[['origin','https://github.com/shawcode1994/otter-git.git'],['upstream','git@gitee.com:shaw/otter-git.git']];
 function repoSettings(){
   const remoteRows=()=>RMT.map(([n,u],i)=>`<div class="erow" data-r="${i}"><div class="b" style="${tint('var(--memory)')}">${svg('cloud')}</div><div class="tx"><b>${n}</b><span>${u}</span></div><div class="ops">${eib('copy','复制地址')}${eib('edit','编辑地址','','data-ed')}${eib('trash','移除远程','dz','data-rm')}</div></div>`).join('')+`<div class="eadd" id="rAdd"><span class="pl">${svg('plus')}</span>添加远程仓库</div>`;
   edShell('folder','var(--accent)','仓库设置','OtterGitApp',`
@@ -179,7 +179,7 @@ function repoSettings(){
     <div class="slabel">提交身份<span class="c">只对本仓库生效</span></div>
     <div class="egroup pad"><div class="erow2">${efield('名字',ein('shaw',{mono:0,ph:'留空则用全局',id:'idName'}),{small:'user.name'})}${efield('邮箱',ein('shaw@otter.dev',{ph:'留空则用全局',id:'idMail'}),{small:'user.email'})}</div><div class="efield"><div class="help">全局身份：shaw · shaw@otter.dev（在「设置 › Git」里改）</div></div></div>
     <div class="slabel">远程账号<span class="c">github.com · 钥匙串</span></div>
-    <div class="egroup"><div class="erow"><div class="b" style="${tint('var(--info)')}">${svg('key')}</div><div class="tx"><b>ShaoAsher</b><span>令牌 ghp_••••••••••••••••7Kq2</span></div><div class="ops keep">${eib('view','显示令牌','','id="tokEye"')}${eib('copy','复制令牌')}<button class="ghost sm rp" id="accEdit">编辑</button></div></div></div>`,{foot:'远程地址按 ✓ 立即生效；提交身份改完点保存'});
+    <div class="egroup"><div class="erow"><div class="b" style="${tint('var(--info)')}">${svg('key')}</div><div class="tx"><b>shawcode1994</b><span>令牌 ghp_••••••••••••••••7Kq2</span></div><div class="ops keep">${eib('view','显示令牌','','id="tokEye"')}${eib('copy','复制令牌')}<button class="ghost sm rp" id="accEdit">编辑</button></div></div></div>`,{foot:'远程地址按 ✓ 立即生效；提交身份改完点保存'});
   document.getElementById('edSt').dataset.idle='远程地址按 ✓ 立即生效；提交身份改完点保存';
   const list=document.getElementById('rList');
   ['idName','idMail'].forEach(id=>document.getElementById(id).oninput=()=>edDirty(true));
@@ -211,10 +211,10 @@ function repoSettings(){
 
 /* ── 远程账号：编辑 ── */
 function accountEdit(edit){
-  edShell(edit?'edit':'user','var(--info)',edit?'编辑远程账号':'添加远程账号',edit?'ShaoAsher@github.com':'凭据保存在系统钥匙串',`
+  edShell(edit?'edit':'user','var(--info)',edit?'编辑远程账号':'添加远程账号',edit?'shawcode1994@github.com':'凭据保存在系统钥匙串',`
     ${efield('主机',`<div class="hosts" id="hosts">${['github.com','gitee.com','gitlab.com'].map(h=>`<button class="${h==='github.com'?'on':''}">${h}</button>`).join('')}</div>`)}
     ${efield('',ein('github.com',{id:'aHost',ph:'例如 github.com'}))}
-    ${efield('用户名',ein(edit?'ShaoAsher':'',{mono:0,ph:'登录名或邮箱',id:'aUser'}))}
+    ${efield('用户名',ein(edit?'shawcode1994':'',{mono:0,ph:'登录名或邮箱',id:'aUser'}))}
     ${efield('密码 / 访问令牌',ein('',{type:'password',ph:edit?'修改时需重新输入':'推荐使用访问令牌',id:'aPw',sfx:`<button id="aEye" title="显示">${svg('view')}</button>`}),{help:'GitHub 已不再支持密码推送，请使用 Personal access token。'})}`);
   const host=document.getElementById('aHost');
   document.querySelectorAll('#hosts button').forEach(b=>b.onclick=()=>{document.querySelectorAll('#hosts button').forEach(x=>x.classList.toggle('on',x===b));host.value=b.textContent;edDirty(true)});

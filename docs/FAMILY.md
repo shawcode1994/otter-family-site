@@ -127,7 +127,7 @@ cd dist && zip -j OtterGameTime-android.zip OtterGameTime-android.apk
 
 ### 水獭连接（otter-link，独立发版）
 
-- **仓库隔离**：`otter-link` 源码仓仅推送阿里云 Codeup 私有仓 `origin`（`NO_PROXY` 须含 `.aliyuncs.com`），严禁将源码推送到 GitHub；公开仓 `ShaoAsher/otter-link` 仅用于承载独立官网（`otter-link-site`）与 GitHub Release 安装包。
+- **仓库隔离**：`otter-link` 源码仓仅推送阿里云 Codeup 私有仓 `origin`（`NO_PROXY` 须含 `.aliyuncs.com`），严禁将源码推送到 GitHub；公开仓 `shawcode1994/otter-link` 仅用于承载独立官网（`otter-link-site`）与 GitHub Release 安装包。
 - **三端构建**：
   - macOS：在 `otter-link/` 下走 `./tool/otter package`（正式发布加 `--notarize`），前置脚本 `tool/pre-package.sh` 自动内置 `sing-box` 并随 DMG/ZIP 生成 `安装说明.txt`；本地产物保留版本号与时间戳。
   - Android：`flutter build apk --release --target-platform android-arm64`，本地复制为 `dist/OtterLink-<版本>-android-arm64-<YYYYMMDD-HHMM>.apk`。
