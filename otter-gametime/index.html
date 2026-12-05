@@ -6,10 +6,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>水獭游时 GameTime · iOS / Android</title>
   <meta name="description"
-    content="水獭游时（GameTime）：记下每一局游戏、每一个值得留下的瞬间。按住开战计时，把截图与心情收进藏品。" />
+    content="水獭游时（GameTime）：按住开战计时，收工把截图与实况收进藏品墙，用卡片工坊与一键成片 2.0 把回忆做成大片。" />
   <meta name="theme-color" content="#0B0A12" />
   <meta property="og:title" content="水獭游时 GameTime · 时间花在哪里，是看得见的" />
-  <meta property="og:description" content="开战计时、温和提醒、藏品墙与 120 个小獭心情表情。" />
+  <meta property="og:description" content="开战计时、卡片工坊、一键成片 2.0、藏品墙、成就 2.0 与 120 个小獭心情表情。" />
   <meta property="og:image" content="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/og.jpg" />
   <meta property="og:url" content="https://otter.appshaw.cn/otter-gametime/" />
   <meta property="og:type" content="website" />
@@ -220,8 +220,22 @@
     .shot-info h3 { margin: 0; color: var(--ink); font-size: 20px; }
     .shot-info p { margin: 10px 0 0; font-size: 14.5px; color: var(--body); }
 
-    .film-box { max-width: 960px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: #09080f; }
-    .film-box video { width: 100%; display: block; }
+    .film-stage {
+      display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center;
+      max-width: 960px; margin: 0 auto;
+    }
+    .film-phone {
+      width: 300px; max-width: 100%; margin: 0 auto;
+      border-radius: 26px; overflow: hidden; border: 1px solid var(--line-hi);
+      background: #09080f; aspect-ratio: 9 / 16;
+    }
+    .film-phone video { width: 100%; height: 100%; display: block; object-fit: cover; }
+    .v2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .v2-card {
+      padding: 20px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line);
+    }
+    .v2-card strong { display: block; color: var(--ink); font-size: 15.5px; }
+    .v2-card p { margin: 8px 0 0; font-size: 13.5px; color: var(--body); }
     .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
     .mood {
       position: relative; overflow: hidden;
@@ -277,7 +291,8 @@
 
     @media (max-width: 860px) {
       .wrap { width: calc(100% - 32px); }
-      .hero-grid, .shot-panel, .dl-grid { grid-template-columns: 1fr; }
+      .hero-grid, .shot-panel, .dl-grid, .film-stage { grid-template-columns: 1fr; }
+      .v2-grid { grid-template-columns: 1fr; }
       .moods { grid-template-columns: 1fr 1fr; }
       .nav-links a:not(.btn) { display: none; }
       #changelog li { grid-template-columns: 1fr; gap: 6px; }
@@ -300,7 +315,7 @@
         <a href="demo/">在线体验</a>
         <a data-family="members" data-from="gametime" href="https://otter.appshaw.cn/?from=gametime#members">水獭家族</a>
         <button type="button" class="btn btn-sm" id="themeToggle" aria-label="切换全站日夜主题">浅色模式</button>
-        <a class="btn btn-cyan btn-sm" href="#download">下载 v1.4.0</a>
+        <a class="btn btn-cyan btn-sm" href="#download">下载 v2.0.0</a>
       </nav>
     </div>
   </header>
@@ -309,9 +324,9 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="badge hero-in"><i></i><span class="v">v1.4.0</span><span>· iOS App Store &amp; Android</span></div>
+          <div class="badge hero-in"><i></i><span class="v">v2.0.0</span><span>· iOS App Store &amp; Android</span></div>
           <h1 class="hero-in">时间花在哪里，<br />是看得见的。</h1>
-          <p class="lead hero-in">按住开战计时，收工把截图、实况和一句话的心情收进藏品墙。</p>
+          <p class="lead hero-in">按住开战计时，收工把截图、实况收进藏品墙，用卡片工坊与一键成片 2.0 做出你的高光大片。</p>
           <div class="hero-acts hero-in">
             <a class="btn btn-cyan" data-store="ios" href="https://apps.apple.com/cn/app/id6835758249" target="_blank" rel="noopener">App Store 下载</a>
             <a class="btn" data-dl="android" href="#">Android 安装包</a>
@@ -349,14 +364,16 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Screens</div>
-          <h2 id="screens-title">开战、计时、藏品与每一天。</h2>
+          <h2 id="screens-title">开战、成片、藏品与每一天。</h2>
         </div>
 
         <div class="tabs" role="tablist" aria-label="移动端界面切换">
           <button type="button" class="tab on" data-shot="home">今日首页</button>
           <button type="button" class="tab" data-shot="timer">开战计时</button>
-          <button type="button" class="tab" data-shot="gallery">藏品墙</button>
-          <button type="button" class="tab" data-shot="compose">写一条记录</button>
+          <button type="button" class="tab" data-shot="film">一键成片 2.0</button>
+          <button type="button" class="tab" data-shot="period">记忆章节</button>
+          <button type="button" class="tab" data-shot="achievements">成就 2.0</button>
+          <button type="button" class="tab" data-shot="dna">游戏 DNA</button>
         </div>
 
         <div class="shot-panel">
@@ -375,12 +392,32 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Promo &amp; Otter</div>
-          <h2 id="film-title">看看小獭怎么陪你打游戏。</h2>
+          <h2 id="film-title">水獭游时 2.0：回忆一键做成大片。</h2>
         </div>
-        <div class="film-box">
-          <video controls playsinline preload="metadata" data-media="promo.mp4" data-media-poster="poster.jpg" width="1920" height="1080">
-            你的浏览器不支持内嵌视频，可以<a data-media="promo.mp4">直接下载</a>观看。
-          </video>
+        <div class="film-stage">
+          <div class="film-phone">
+            <video controls playsinline preload="metadata" data-media="promo-v2.mp4" data-media-poster="poster-v2.jpg" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/promo-v2.mp4" poster="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/poster-v2.jpg" width="1080" height="1920">
+              你的浏览器不支持内嵌视频，可以<a data-media="promo-v2.mp4">直接下载</a>观看。
+            </video>
+          </div>
+          <div class="v2-grid">
+            <div class="v2-card">
+              <strong>卡片工坊</strong>
+              <p>多版式分享卡与贴纸排版，记录更有纪念感。</p>
+            </div>
+            <div class="v2-card">
+              <strong>成片 Studio 2.0</strong>
+              <p>原生多片段拼接、节拍转场与 BGM 混音导出。</p>
+            </div>
+            <div class="v2-card">
+              <strong>分享 2.0</strong>
+              <p>适配 9:16、3:4 与 16:9 比例，文案与画幅一步到位。</p>
+            </div>
+            <div class="v2-card">
+              <strong>成就 2.0</strong>
+              <p>周挑战、解锁仪式与小獭装扮陈列，让陪伴看得见。</p>
+            </div>
+          </div>
         </div>
 
         <div class="moods">
@@ -412,7 +449,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Download</div>
-          <h2 id="download-title">获取水獭游时 <span class="v">v1.4.0</span></h2>
+          <h2 id="download-title">获取水獭游时 <span class="v">v2.0.0</span></h2>
         </div>
         <div class="dl-grid">
           <div class="dl-card primary">
@@ -657,12 +694,14 @@
         });
       }
 
-      /* 4 屏切换 */
+      /* 6 屏切换 */
       var SHOTS = {
         home: ["shots/home.webp", "今日概览与佩戴徽章", "今日游玩时长、最近游玩作品、佩戴徽章与本周曲线一屏呈现。"],
         timer: ["shots/timer.webp", "专注开战计时", "长按开战即刻计时，接近上限时温和提醒，不强行弹窗扫兴。"],
-        gallery: ["shots/gallery.webp", "高光藏品墙", "把每一张截图、实况和当时心情按游戏与日期整理成藏品墙。"],
-        compose: ["shots/compose.webp", "快速记下这一局", "选一枚小獭表情配上一句话，几秒钟完成归档。"]
+        film: ["shots/film.webp", "成片工坊 Studio 2.0", "多片段原生合成、节拍模板、音乐混音与片头片尾定制，回忆一键做成大片。"],
+        period: ["shots/period.webp", "周期回看与记忆章节", "按月与阶段自动归档高光时刻、游玩节奏与心情记录，随时翻阅。"],
+        achievements: ["shots/achievements.webp", "成就仪式与徽章陈列", "周挑战、里程碑解锁仪式与可佩戴徽章，记下每一次认真打完的局。"],
+        dna: ["shots/dna.webp", "你的专属游戏 DNA", "从本地游玩数据提炼偏好类型、高频时段与风格卡片，一键导出分享。"]
       };
       var shotImg = document.getElementById("shot-img"), shotTitle = document.getElementById("shot-title"), shotDesc = document.getElementById("shot-desc");
       document.querySelectorAll(".tab[data-shot]").forEach(function (tab) {

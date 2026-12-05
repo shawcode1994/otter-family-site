@@ -516,7 +516,7 @@
         "#1FB6FF",
         "#5CF2DE"
       ],
-      "latest": "1.4.0",
+      "latest": "2.0.0",
       "legal": {
         "privacy": "https://otter.appshaw.cn/otter-gametime/privacy.html",
         "terms": "https://otter.appshaw.cn/otter-gametime/terms.html",
@@ -526,13 +526,19 @@
         "ios": "https://apps.apple.com/cn/app/id6835758249"
       },
       "download": {
-        "version": "1.4.0",
+        "version": "2.0.0",
         "files": {
           "android": "OtterGameTime-android.zip",
           "android_apk": "OtterGameTime-android.apk"
         }
       },
       "changelog": [
+        {
+          "version": "2.0.0",
+          "date": "2026-12-06",
+          "zh": "创意 2.0 全面升级：新增卡片工坊、一键成片 Studio 2.0、分享 2.0 与成就 2.0；支持记忆章节、游戏 DNA 报告与原生多片段成片导出；同步全新 2.0 视觉素材。",
+          "en": "Creative 2.0 upgrade: added Card Studio, Film Studio 2.0, Share 2.0, and Achievements 2.0; added memory chapters, Game DNA report, and native multi-clip video export; refreshed 2.0 visual assets."
+        },
         {
           "version": "1.4.0",
           "date": "2026-12-03",
