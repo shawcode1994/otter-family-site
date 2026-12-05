@@ -123,18 +123,18 @@ cd dist && zip -j OtterGameTime-android.zip OtterGameTime-android.apk
 # 在 otter-site：./tool/otter publish otter-gametime <version> dist路径/{zip,apk}
 ```
 
-- 商店图：`otter-library/otter-gametime/store/`；文案：App 仓 `store/`
+- 商店图：`otter-library/otter-gametime/store/`；文案：App 仓 `store/`；产品页、隐私政策与用户协议：`otter-site/otter-gametime/`（随家族官网发布至阿里云 OSS）
 
 ### 水獭连接（otter-link，独立发版）
 
-- **仓库隔离**：`otter-link` 源码仓仅推送阿里云 Codeup 私有仓 `origin`（`NO_PROXY` 须含 `.aliyuncs.com`），严禁将源码推送到 GitHub；公开仓 `shawcode1994/otter-link` 仅用于承载独立官网（`otter-link-site`）与 GitHub Release 安装包。
+- **仓库隔离**：`otter-link` 源码仓推送阿里云 Codeup 私有仓 `origin`（`NO_PROXY` 须含 `.aliyuncs.com`）与 GitHub 私有源码仓 `shawcode1994/otter-link-app`；公开仓 `shawcode1994/otter-link` 仅用于托管独立官网、隐私政策（`privacy.html`）、用户协议（`terms.html`）（均通过 GitHub Pages 发布于 `https://shawcode1994.github.io/otter-link/`）以及 GitHub Release 安装包，严禁将源码推送到公开仓 `shawcode1994/otter-link`。
 - **三端构建**：
   - macOS：在 `otter-link/` 下走 `./tool/otter package`（正式发布加 `--notarize`），前置脚本 `tool/pre-package.sh` 自动内置 `sing-box` 并随 DMG/ZIP 生成 `安装说明.txt`；本地产物保留版本号与时间戳。
   - Android：`flutter build apk --release --target-platform android-arm64`，本地复制为 `dist/OtterLink-<版本>-android-arm64-<YYYYMMDD-HHMM>.apk`。
   - iOS：`flutter build ipa --release --export-options-plist=ios/ExportOptions.plist` 上架 App Store。
 - **Release 与官网同步**：上传 `OtterLink-macos-arm64.dmg`、`OtterLink-macos-arm64.zip`、`OtterLink-android-arm64.apk` 至 GitHub Release `v<版本>`，并同步更新 `otter-link-site/releases.json` 与 `otter-link-site/index.html` 后推送。
 
-**官网**：Pages 读 `family.json`；素材 `data-brand` / `data-media` / `data-expr` 走 `shared/family.js`。
+**官网**：阿里云 OSS `ottersite` 桶（`https://otter.appshaw.cn/`）读 `family.json`（含 `otter-gametime` 产品页、隐私政策与用户协议）；素材 `data-brand` / `data-media` / `data-expr` 走 `shared/family.js`。`otter-link` 独立官网、隐私政策与用户协议托管在 `shawcode1994/otter-link` GitHub Pages（`https://shawcode1994.github.io/otter-link/`）。
 
 ## 官网 family.js
 
@@ -154,4 +154,4 @@ cd dist && zip -j OtterGameTime-android.zip OtterGameTime-android.apk
 - 游时 Android 上架 / OSS 下载打三 ABI 胖包（必须 `--target-platform android-arm64`）
 - 打 macOS DMG 漏掉 `安装说明.txt`，或本地 `dist/` 产物漏掉版本号与时间戳
 - 发版后在 `dist/` 长期堆积旧版产物
-- 将 `otter-link` 源码推送到 GitHub（仅限私有 Codeup）
+- 将 `otter-link` 源码推送到公开仓 `shawcode1994/otter-link`（源码仅限私有 Codeup 与 `shawcode1994/otter-link-app`）
