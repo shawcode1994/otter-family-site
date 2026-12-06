@@ -12,7 +12,7 @@
 | `otter-gametime` | 移动 App | `README.md` + `store/`（上架文案，不进包） |
 | `otter-link` | 全端代理 App（源码仅推私有 Codeup） | 本仓 `README.md` |
 | `otter-link-site` | 水獭连接独立官网 + GitHub Release 产物仓 | 本仓 `README.md` |
-| `otter-films/` | 片子工程 | 各片子目录 `SPEC.md` / `README.md` |
+| `otter-films/` | 全家族视频工程、原始截图真相源 `source/shots/` 与商店图工作区 `store-promo/` | `PIPELINE.md` + 各项目 `README.md` |
 
 **原则**：家族流程与路径只维护本文；进安装包的说明写在 App 仓；不进包的素材只在 `otter-library` / OSS。
 
