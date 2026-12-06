@@ -4,12 +4,12 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>水獭游时 GameTime · iOS / Android</title>
+  <title>水獭游时 GameTime 2.1 · iOS / Android</title>
   <meta name="description"
-    content="水獭游时（GameTime）：按住开战计时，收工把截图与实况收进藏品墙，用卡片工坊与一键成片 2.0 把回忆做成大片。" />
+    content="水獭游时 2.1（GameTime）：四大支柱焕新合一。开战轮盘计时、游戏与生活双轨藏品、卡片工坊 2.1、一键成片 Studio 2.0、六星玩家 DNA 与 3D 回忆展台。" />
   <meta name="theme-color" content="#0B0A12" />
-  <meta property="og:title" content="水獭游时 GameTime · 时间花在哪里，是看得见的" />
-  <meta property="og:description" content="开战计时、卡片工坊、一键成片 2.0、藏品墙、成就 2.0 与 120 个小獭心情表情。" />
+  <meta property="og:title" content="水獭游时 GameTime 2.1 · 时间花在哪里，是看得见的" />
+  <meta property="og:description" content="开战轮盘、卡片工坊 2.1、一键成片、藏品墙、六星 DNA 与 120 个小獭心情表情。" />
   <meta property="og:image" content="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/og.jpg" />
   <meta property="og:url" content="https://otter.appshaw.cn/otter-gametime/" />
   <meta property="og:type" content="website" />
@@ -19,20 +19,22 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Noto+Sans+SC:wght@400;500;600;700&family=Sora:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b0a12;
-      --surface: #13111c;
-      --surface-2: #191625;
-      --line: rgba(255, 255, 255, .085);
-      --line-hi: rgba(255, 255, 255, .17);
-      --ink: #f4f2f8;
-      --body: #b8b3c7;
-      --mute: #858099;
-      --cyan: #3ccff0;
-      --cyan-soft: rgba(60, 207, 240, .14);
-      --on-cyan: #031d26;
+      --bg: #080710;
+      --surface: #12101d;
+      --surface-2: #1a1729;
+      --line: rgba(255, 255, 255, .09);
+      --line-hi: rgba(255, 255, 255, .18);
+      --ink: #f5f3fa;
+      --body: #bcb7cc;
+      --mute: #88829d;
+      --cyan: #3ddcff;
+      --cyan-soft: rgba(61, 220, 255, .14);
+      --lilac: #9b7bf0;
+      --gold: #ffc554;
+      --on-cyan: #041922;
       --r: 14px;
       --r-lg: 22px;
-      --wrap: 1140px;
+      --wrap: 1160px;
       --ease: cubic-bezier(.22, 1, .36, 1);
       --display: "Fraunces", "Noto Serif SC", serif;
       --sans: "Sora", "Noto Sans SC", "PingFang SC", "HarmonyOS Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
@@ -50,6 +52,8 @@
       --mute: #6d6880;
       --cyan: #0c8fc2;
       --cyan-soft: rgba(12, 143, 194, .12);
+      --lilac: #6c48cf;
+      --gold: #b87300;
       --on-cyan: #ffffff;
       color-scheme: light;
     }
@@ -126,12 +130,11 @@
     .badge i { width: 7px; height: 7px; border-radius: 50%; background: var(--cyan); }
     .hero h1 {
       margin: 18px 0 0; color: var(--ink); font-family: var(--display);
-      font-size: clamp(34px, 4.6vw, 52px); line-height: 1.14; letter-spacing: -.025em; font-weight: 700;
+      font-size: clamp(34px, 4.6vw, 54px); line-height: 1.14; letter-spacing: -.025em; font-weight: 700;
     }
-    .hero .lead { max-width: 480px; margin: 14px 0 0; font-size: 16px; color: var(--body); }
+    .hero .lead { max-width: 500px; margin: 14px 0 0; font-size: 16px; color: var(--body); }
     .hero-acts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
 
-    /* 双机错落悬浮舞台 + 3D 视差倾斜 */
     .phones-wrap { display: grid; gap: 14px; }
     .phones-3d { perspective: 1200px; }
     .phones {
@@ -144,13 +147,8 @@
       will-change: transform;
     }
     .phones::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(60, 207, 240, 0.16), transparent 65%);
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+      background: radial-gradient(380px circle at var(--mx, 50%) var(--my, 50%), rgba(61, 220, 255, 0.16), transparent 65%);
       transition: opacity 220ms var(--ease);
     }
     @media (hover: hover) {
@@ -190,16 +188,33 @@
       background: linear-gradient(90deg, var(--cyan), #7ce8ff);
       transition: width 240ms linear;
     }
-    @media (max-width: 560px) { .host-row { grid-template-columns: 1fr; } .play-sim { padding: 12px 16px; justify-content: center; } }
 
     section.sec { padding: 64px 0; border-top: 1px solid var(--line); }
     .sec-head { text-align: center; margin-bottom: 32px; }
     .eyebrow { font: 600 11.5px/1 var(--mono); letter-spacing: .22em; color: var(--cyan); text-transform: uppercase; }
     .sec-head h2 { margin: 10px 0 0; color: var(--ink); font-family: var(--display); font-size: clamp(26px, 3.3vw, 34px); line-height: 1.22; letter-spacing: -.015em; }
+    .sec-head p { margin: 10px auto 0; max-width: 620px; font-size: 14.5px; color: var(--mute); }
+
+    /* 四大支柱 Bento */
+    .pillars-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .pillar {
+      position: relative; overflow: hidden;
+      padding: 22px; border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line);
+      transition: border-color 200ms var(--ease), transform 220ms var(--ease);
+    }
+    @media (hover: hover) { .pillar:hover { border-color: color-mix(in srgb, var(--cyan) 44%, transparent); transform: translateY(-2px); } }
+    .pillar .idx { font: 700 11px/1 var(--mono); letter-spacing: .16em; color: var(--cyan); }
+    .pillar h3 { margin: 10px 0 0; font-size: 18px; color: var(--ink); }
+    .pillar p { margin: 8px 0 0; font-size: 13.5px; color: var(--mute); line-height: 1.55; }
+    .pillar-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .pillar-tags span {
+      padding: 4px 10px; border-radius: 999px; font-size: 11.5px; font-weight: 600;
+      background: var(--surface-2); color: var(--body); border: 1px solid var(--line);
+    }
 
     .tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 22px; }
     .tab {
-      padding: 8px 16px; border-radius: 999px; border: 1px solid var(--line);
+      padding: 8px 15px; border-radius: 999px; border: 1px solid var(--line);
       background: var(--surface); font-size: 13.5px; font-weight: 600; color: var(--body);
       transition: background-color 150ms var(--ease), border-color 150ms var(--ease), color 150ms var(--ease), transform 150ms var(--ease);
     }
@@ -216,12 +231,30 @@
       transition: transform 240ms var(--ease), border-color 200ms var(--ease);
       will-change: transform;
     }
-    .shot-box img { max-height: 440px; width: auto; border-radius: 22px; }
-    .shot-info h3 { margin: 0; color: var(--ink); font-size: 20px; }
-    .shot-info p { margin: 10px 0 0; font-size: 14.5px; color: var(--body); }
+    .shot-box img { max-height: 460px; width: auto; border-radius: 22px; }
+    .shot-info h3 { margin: 0; color: var(--ink); font-size: 22px; }
+    .shot-info p { margin: 10px 0 0; font-size: 15px; color: var(--body); }
+    .shot-bullets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+    .shot-bullets span {
+      padding: 6px 12px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: var(--cyan-soft); color: var(--cyan); border: 1px solid color-mix(in srgb, var(--cyan) 32%, transparent);
+    }
 
-    .film-box { max-width: 960px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: #09080f; }
-    .film-box video { width: 100%; display: block; }
+    .film-box { max-width: 980px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line-hi); background: #080710; box-shadow: 0 28px 70px rgba(0, 0, 0, .45); }
+    .film-box video { width: 100%; display: block; aspect-ratio: 16 / 9; }
+    .chapters {
+      max-width: 980px; margin: 16px auto 0;
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+    }
+    .chap {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px; font-size: 12.5px; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--line); color: var(--body);
+      transition: border-color 150ms var(--ease), color 150ms var(--ease), background-color 150ms var(--ease);
+    }
+    .chap b { font: 600 11px/1 var(--mono); color: var(--cyan); }
+    @media (hover: hover) { .chap:hover { border-color: var(--cyan); color: var(--ink); background: var(--surface-2); } }
+
     .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
     .mood {
       position: relative; overflow: hidden;
@@ -231,13 +264,8 @@
       will-change: transform;
     }
     .mood::after, .dl-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: inherit;
-      pointer-events: none;
-      opacity: 0;
-      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(60, 207, 240, 0.14), transparent 65%);
+      content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; opacity: 0;
+      background: radial-gradient(240px circle at var(--mx, 50%) var(--my, 50%), rgba(61, 220, 255, 0.14), transparent 65%);
       transition: opacity 220ms var(--ease);
     }
     @media (hover: hover) {
@@ -263,7 +291,7 @@
 
     #changelog { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 10px; }
     #changelog li {
-      display: grid; grid-template-columns: 88px 68px 1fr; gap: 14px; align-items: baseline;
+      display: grid; grid-template-columns: 88px 98px 1fr; gap: 14px; align-items: baseline;
       padding: 15px 18px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line);
     }
     #changelog b { font: 700 13.5px/1 var(--mono); color: var(--cyan); }
@@ -275,12 +303,20 @@
     .foot nav { display: flex; flex-wrap: wrap; gap: 16px; margin-left: auto; }
     @media (hover: hover) { .foot a:hover { color: var(--ink); } }
 
+    @media (max-width: 960px) {
+      .pillars-grid { grid-template-columns: 1fr 1fr; }
+    }
     @media (max-width: 860px) {
       .wrap { width: calc(100% - 32px); }
       .hero-grid, .shot-panel, .dl-grid { grid-template-columns: 1fr; }
       .moods { grid-template-columns: 1fr 1fr; }
       .nav-links a:not(.btn) { display: none; }
       #changelog li { grid-template-columns: 1fr; gap: 6px; }
+    }
+    @media (max-width: 560px) {
+      .pillars-grid { grid-template-columns: 1fr; }
+      .host-row { grid-template-columns: 1fr; }
+      .play-sim { padding: 12px 16px; justify-content: center; }
     }
   </style>
 </head>
@@ -294,13 +330,14 @@
         水獭游时<small>GAMETIME</small>
       </a>
       <nav class="nav-links" aria-label="页面导航">
+        <a href="#pillars">四大支柱</a>
         <a href="#screens">界面</a>
-        <a href="#film">宣传片</a>
+        <a href="#film">2.1 大片</a>
         <a href="#download">下载与更新</a>
         <a href="demo/">在线体验</a>
         <a data-family="members" data-from="gametime" href="https://otter.appshaw.cn/?from=gametime#members">水獭家族</a>
         <button type="button" class="btn btn-sm" id="themeToggle" aria-label="切换全站日夜主题">浅色模式</button>
-        <a class="btn btn-cyan btn-sm" href="#download">下载 v2.0.0</a>
+        <a class="btn btn-cyan btn-sm" href="#download">下载 <span class="v">v2.1.0</span></a>
       </nav>
     </div>
   </header>
@@ -309,28 +346,28 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <div class="badge hero-in"><i></i><span class="v">v2.0.0</span><span>· iOS App Store &amp; Android</span></div>
+          <div class="badge hero-in"><i></i><span class="v">v2.1.0</span><span>· 四大支柱焕新统一</span></div>
           <h1 class="hero-in">时间花在哪里，<br />是看得见的。</h1>
-          <p class="lead hero-in">按住开战计时，收工把截图、实况收进藏品墙，用卡片工坊与一键成片 2.0 做出你的高光大片。</p>
+          <p class="lead hero-in">拨动开战轮盘计时，把游戏与生活高光收进藏品墙，用卡片工坊 2.1、一键成片与六星玩家 DNA 留住每一段热爱。</p>
           <div class="hero-acts hero-in">
             <a class="btn btn-cyan" data-store="ios" href="https://apps.apple.com/cn/app/id6835758249" target="_blank" rel="noopener">App Store 下载</a>
             <a class="btn" data-dl="android" href="#">Android 安装包</a>
-            <a class="btn" href="demo/">在线体验</a>
+            <a class="btn" href="#film">观看 3 分钟宣传片</a>
           </div>
         </div>
 
         <div class="phones-wrap hero-in">
           <div class="phones-3d">
             <div class="phones" id="phones-tilt">
-              <img data-media="shots/home.webp" data-shot-dark="shots/home.webp" data-shot-light="shots/home-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/home.webp" alt="水獭游时首页" />
-              <img class="offset" data-media="shots/gallery.webp" data-shot-dark="shots/gallery.webp" data-shot-light="shots/gallery-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/gallery.webp" alt="水獭游时藏品墙" />
+              <img data-media="shots/home.webp" data-shot-dark="shots/home.webp" data-shot-light="shots/home-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/home.webp" alt="水獭游时今日首页" />
+              <img class="offset" data-media="shots/studio.webp" data-shot-dark="shots/studio.webp" data-shot-light="shots/studio-light.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/studio.webp" alt="水獭游时卡片工坊 2.1" />
             </div>
           </div>
           <div class="host-row">
             <button type="button" class="otter-host" id="otter-host" aria-label="戳一下小獭">
               <img id="host-face" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/grind.webp" alt="小獭" width="42" height="42" />
               <div class="otter-host-text">
-                <strong>开战计时 · 游戏手账</strong>
+                <strong>开战轮盘 · 100% 本地私有</strong>
                 <span id="host-say">这局打完就歇会儿吧，我帮你看着时间。</span>
               </div>
               <span class="otter-poke">戳一下</span>
@@ -345,20 +382,58 @@
       </div>
     </section>
 
+    <section class="sec" id="pillars" aria-labelledby="pillars-title">
+      <div class="wrap">
+        <div class="sec-head">
+          <div class="eyebrow">Architecture 2.1</div>
+          <h2 id="pillars-title">四个核心入口，串起游玩与生活的全部情绪价值。</h2>
+          <p>不再堆积零散概念，2.1 将记录、回顾、创作与人格档案统一于一条清晰流畅的主线。</p>
+        </div>
+        <div class="pillars-grid">
+          <article class="pillar">
+            <div class="idx">01 · NOW</div>
+            <h3>此刻首页</h3>
+            <p>今日预算、连续火苗、最近一局与温和提醒同屏呈现，开屏就知道今天还有多少安心时间。</p>
+            <div class="pillar-tags"><span>今日平衡</span><span>温和守望</span></div>
+          </article>
+          <article class="pillar">
+            <div class="idx">02 · BATTLE</div>
+            <h3>开战轮盘</h3>
+            <p>滑选常玩游戏与精密刻度尺，长按开启专注计时。没有强硬锁屏弹窗，只有到点时的轻拍提醒。</p>
+            <div class="pillar-tags"><span>轮盘选游</span><span>精密刻度</span></div>
+          </article>
+          <article class="pillar">
+            <div class="idx">03 · GALLERY</div>
+            <h3>藏品与工坊</h3>
+            <p>游戏与生活双轨手账墙，直连全新卡片工坊 2.1 与一键成片 Studio 2.0，几秒钟做成大片。</p>
+            <div class="pillar-tags"><span>可收起工具坞</span><span>1080p 成片</span></div>
+          </article>
+          <article class="pillar">
+            <div class="idx">04 · ME</div>
+            <h3>档案与 DNA</h3>
+            <p>六星玩家 DNA 与 45 枚成就徽章双向共振，联动时间节律阵与 3D 沉浸回忆展台。</p>
+            <div class="pillar-tags"><span>六星共振</span><span>24h 节律阵</span></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section class="sec" id="screens" aria-labelledby="screens-title">
       <div class="wrap">
         <div class="sec-head">
-          <div class="eyebrow">Screens</div>
-          <h2 id="screens-title">开战、成片、藏品与每一天。</h2>
+          <div class="eyebrow">Screens · 2.1</div>
+          <h2 id="screens-title">每一屏，都经得起细看。</h2>
         </div>
 
         <div class="tabs" role="tablist" aria-label="移动端界面切换">
           <button type="button" class="tab on" data-shot="home">今日首页</button>
-          <button type="button" class="tab" data-shot="timer">开战计时</button>
-          <button type="button" class="tab" data-shot="film">一键成片 2.0</button>
-          <button type="button" class="tab" data-shot="period">记忆章节</button>
-          <button type="button" class="tab" data-shot="achievements">成就 2.0</button>
-          <button type="button" class="tab" data-shot="dna">游戏 DNA</button>
+          <button type="button" class="tab" data-shot="timer">开战轮盘</button>
+          <button type="button" class="tab" data-shot="gallery">藏品墙</button>
+          <button type="button" class="tab" data-shot="studio">卡片工坊 2.1</button>
+          <button type="button" class="tab" data-shot="film">一键成片</button>
+          <button type="button" class="tab" data-shot="calendar">时间与节律</button>
+          <button type="button" class="tab" data-shot="memory">记忆与展台</button>
+          <button type="button" class="tab" data-shot="dna">六星 DNA × 成就</button>
         </div>
 
         <div class="shot-panel">
@@ -366,8 +441,13 @@
             <img id="shot-img" data-media="shots/home.webp" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/shots/home.webp" alt="水獭游时截图" />
           </div>
           <div class="shot-info">
-            <h3 id="shot-title">今日概览与佩戴徽章</h3>
-            <p id="shot-desc">今日游玩时长、最近游玩作品、佩戴徽章与本周曲线一屏呈现。</p>
+            <h3 id="shot-title">今日首页与每日平衡</h3>
+            <p id="shot-desc">今日游玩时长、最近游玩作品、连续火苗与即将达成的徽章一屏呈现，深浅色主题自然适配。</p>
+            <div class="shot-bullets" id="shot-bullets">
+              <span>日夜双主题</span>
+              <span>今日预算环</span>
+              <span>连续火苗守护</span>
+            </div>
           </div>
         </div>
       </div>
@@ -376,35 +456,45 @@
     <section class="sec" id="film" aria-labelledby="film-title">
       <div class="wrap">
         <div class="sec-head">
-          <div class="eyebrow">Promo &amp; Otter</div>
-          <h2 id="film-title">看看小獭怎么陪你打游戏。</h2>
+          <div class="eyebrow">2.1 Launch Film · 16:9</div>
+          <h2 id="film-title">两分钟，带你完整认识水獭游时 2.1。</h2>
+          <p>实机界面、3D 质感过场与全程中文旁白导览，点击下方章节胶囊可直达对应功能片段。</p>
         </div>
         <div class="film-box">
-          <video controls playsinline preload="metadata" data-media="promo.mp4" data-media-poster="poster.jpg" width="1920" height="1080">
+          <video id="promo-video" controls playsinline preload="metadata" data-media="promo.mp4" data-media-poster="poster.jpg" width="1920" height="1080">
+            <track kind="subtitles" src="promo.zh.vtt" srclang="zh" label="中文字幕" default />
             你的浏览器不支持内嵌视频，可以<a data-media="promo.mp4">直接下载</a>观看。
           </video>
+        </div>
+        <div class="chapters" aria-label="宣传片章节跳转">
+          <button type="button" class="chap" data-seek="0"><b>00:00</b>序幕与全片目录</button>
+          <button type="button" class="chap" data-seek="15.5"><b>00:15</b>专注开战与节律</button>
+          <button type="button" class="chap" data-seek="62"><b>01:02</b>卡片工坊 2.1</button>
+          <button type="button" class="chap" data-seek="88"><b>01:28</b>成片与双轨回忆</button>
+          <button type="button" class="chap" data-seek="113.5"><b>01:54</b>表情、AI 与荣耀</button>
+          <button type="button" class="chap" data-seek="154.5"><b>02:34</b>隐私、白棚与全端</button>
         </div>
 
         <div class="moods">
           <div class="mood">
             <img data-face="grind" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/grind.webp" alt="开局" width="96" height="96" loading="lazy" />
             <strong>准备开局</strong>
-            <p>按住开战，戴上耳机上场。</p>
+            <p>拨动开战轮盘，戴上耳机上场。</p>
           </div>
           <div class="mood">
             <img data-face="happy" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/happy.webp" alt="开心" width="96" height="96" loading="lazy" />
             <strong>高光时刻</strong>
-            <p>赢了一把大的，收进藏品墙。</p>
+            <p>赢了一把大的，用卡片工坊 2.1 记下来。</p>
           </div>
           <div class="mood">
             <img data-face="sleepy" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/sleepy.webp" alt="犯困" width="96" height="96" loading="lazy" />
-            <strong>时间到了</strong>
-            <p>这局打完就歇会儿吧。</p>
+            <strong>深夜守望</strong>
+            <p>节律阵提醒你早点休息。</p>
           </div>
           <div class="mood">
             <img data-face="eat" src="https://otter.oss-cn-beijing.aliyuncs.com/library/expr/still/270/eat.webp" alt="休息" width="96" height="96" loading="lazy" />
-            <strong>补充能量</strong>
-            <p>喝口水吃点东西再战。</p>
+            <strong>生活烟火</strong>
+            <p>深夜一碗热腾腾的拉面也值得收藏。</p>
           </div>
         </div>
       </div>
@@ -414,7 +504,7 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Download</div>
-          <h2 id="download-title">获取水獭游时 <span class="v">v2.0.0</span></h2>
+          <h2 id="download-title">获取水獭游时 <span class="v">v2.1.0</span></h2>
         </div>
         <div class="dl-grid">
           <div class="dl-card primary">
@@ -470,7 +560,33 @@
       var exprUrl = function (k) { return "https://otter.oss-cn-beijing.aliyuncs.com/library/expr" + exprDir + k + ".webp"; };
       var mediaUrl = function (rel) { return window.otterMedia ? window.otterMedia(rel) : ("https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/" + rel); };
 
-      /* 全站日夜模式切换 + 星光粒子画布 */
+      var SHOTS = {
+        home: ["shots/home.webp", "shots/home-light.webp", "今日首页与每日平衡", "今日游玩时长、最近游玩作品、连续火苗与即将达成的徽章一屏呈现，深浅色主题自然适配。", ["日夜双主题", "今日预算环", "连续火苗守护"]],
+        timer: ["shots/timer.webp", "shots/timer-light.webp", "开战轮盘与精密刻度", "滑选游戏封面轮盘，转动刻度约定本局时长并长按开战。接近上限时温和提醒，不打断游戏兴致。", ["游戏封面轮盘", "精密刻度尺", "长按开战"]],
+        gallery: ["shots/gallery.webp", "shots/gallery-light.webp", "游戏 × 生活双轨藏品墙", "游戏高光与生活烟火分轨并列，搭配小獭心情徽章、星标筛选与时间标签。", ["双轨手账墙", "心情标签", "实况/视频收纳"]],
+        studio: ["shots/studio.webp", "shots/studio-light.webp", "卡片工坊 2.1 全新工作台", "满宽 7 项工具坞支持一键完全收起，3 列线框版式、相册/藏品选图、框内缩放拖动与双指旋转全打通。", ["底部可完全收起", "相册/藏品换图", "画布双指缩放"]],
+        film: ["shots/film.webp", "shots/film.webp", "一键成片 Studio 2.0", "勾选 1–6 段藏品画面，自动对齐音乐节拍与质感转场，原生硬编导出 1080p 高清短片。", ["节拍踩点混剪", "6 类电影模板", "1080p 导出"]],
+        calendar: ["shots/calendar.webp", "shots/calendar-year.webp", "时间与节律 · 统一视图", "月历、年热力图与近七天二十四小时节律阵无缝切换，黄金时段与深夜游玩一目了然。", ["月历 / 年热力", "24 小时节律阵", "黄金时段分析"]],
+        memory: ["shots/memory.webp", "shots/memory.webp", "记忆与 3D 沉浸展台", "回忆温度计汇总高光与常伴作品，一键把近期记忆剪成短片，3D 沉浸展台随手指倾斜流光。", ["回忆温度计", "3D 倾斜展台", "自然语言搜记忆"]],
+        dna: ["shots/dna.webp", "shots/achievements.webp", "六星玩家 DNA × 成就共振", "旅途、连击、守约、战绩、藏品、羁绊六维雷达与 45 枚成就徽章双向联动，解锁专属属性加成。", ["六星雷达图", "45 枚印记彩蛋", "徽章共振加成"]]
+      };
+
+      var activeShotKey = "home";
+      var shotImg = document.getElementById("shot-img");
+      var shotTitle = document.getElementById("shot-title");
+      var shotDesc = document.getElementById("shot-desc");
+      var shotBullets = document.getElementById("shot-bullets");
+
+      function renderActiveShot() {
+        var s = SHOTS[activeShotKey];
+        if (!s) return;
+        var rel = curTheme === "light" ? s[1] : s[0];
+        shotImg.src = mediaUrl(rel);
+        shotTitle.textContent = s[2];
+        shotDesc.textContent = s[3];
+        shotBullets.innerHTML = s[4].map(function (b) { return "<span>" + b + "</span>"; }).join("");
+      }
+
       var themeBtn = document.getElementById("themeToggle");
       var curTheme = "dark";
       var triggerSparkleBurst = function () {};
@@ -481,6 +597,7 @@
         document.querySelectorAll("img[data-shot-dark]").forEach(function (img) {
           img.src = mediaUrl(next === "light" ? img.dataset.shotLight : img.dataset.shotDark);
         });
+        renderActiveShot();
         triggerSparkleBurst(14);
       }
       themeBtn.addEventListener("click", function () { applyTheme(curTheme === "light" ? "dark" : "light"); });
@@ -500,8 +617,7 @@
         window.addEventListener("resize", resizeAmbient);
         for (var si = 0; si < 34; si++) {
           stars.push({
-            x: Math.random(),
-            y: Math.random(),
+            x: Math.random(), y: Math.random(),
             r: 1.4 + Math.random() * 2.4,
             sp: 0.00018 + Math.random() * 0.00025,
             ph: Math.random() * Math.PI * 2,
@@ -516,57 +632,34 @@
             sparkles.push({
               x: W * (0.35 + Math.random() * 0.35),
               y: H * (0.28 + Math.random() * 0.25),
-              vx: Math.cos(a) * spd,
-              vy: Math.sin(a) * spd - 0.6,
-              life: 1,
-              size: 4 + Math.random() * 4
+              vx: Math.cos(a) * spd, vy: Math.sin(a) * spd - 0.6,
+              life: 1, size: 4 + Math.random() * 4
             });
           }
         };
         function drawStar4(x, y, s, alpha, rgb) {
-          ctx.save();
-          ctx.translate(x, y);
-          ctx.fillStyle = "rgba(" + rgb + "," + alpha + ")";
-          ctx.beginPath();
-          ctx.moveTo(0, -s);
-          ctx.quadraticCurveTo(0, 0, s, 0);
-          ctx.quadraticCurveTo(0, 0, 0, s);
-          ctx.quadraticCurveTo(0, 0, -s, 0);
-          ctx.quadraticCurveTo(0, 0, 0, -s);
-          ctx.fill();
-          ctx.restore();
+          ctx.save(); ctx.translate(x, y); ctx.fillStyle = "rgba(" + rgb + "," + alpha + ")";
+          ctx.beginPath(); ctx.moveTo(0, -s); ctx.quadraticCurveTo(0, 0, s, 0);
+          ctx.quadraticCurveTo(0, 0, 0, s); ctx.quadraticCurveTo(0, 0, -s, 0);
+          ctx.quadraticCurveTo(0, 0, 0, -s); ctx.fill(); ctx.restore();
         }
         function tickAmbient(ts) {
-          var t = ts * 0.001;
-          var light = curTheme === "light";
-          var rgb = light ? "12,143,194" : "60,207,240";
+          var t = ts * 0.001, light = curTheme === "light", rgb = light ? "12,143,194" : "61,220,255";
           ctx.clearRect(0, 0, W, H);
-
           var g1 = ctx.createRadialGradient(W * 0.78, H * 0.16, 0, W * 0.78, H * 0.16, Math.max(W, H) * 0.45);
           g1.addColorStop(0, "rgba(" + rgb + "," + (light ? 0.09 : 0.11) + ")");
           g1.addColorStop(1, "rgba(" + rgb + ",0)");
-          ctx.fillStyle = g1;
-          ctx.fillRect(0, 0, W, H);
-
+          ctx.fillStyle = g1; ctx.fillRect(0, 0, W, H);
           for (var i = 0; i < stars.length; i++) {
-            var st = stars[i];
-            st.y -= st.sp;
+            var st = stars[i]; st.y -= st.sp;
             if (st.y < -0.05) { st.y = 1.05; st.x = Math.random(); }
-            var px = st.x * W + Math.sin(t + st.ph) * 8;
-            var py = st.y * H;
+            var px = st.x * W + Math.sin(t + st.ph) * 8, py = st.y * H;
             var al = (0.16 + 0.22 * (0.5 + 0.5 * Math.sin(t * 1.8 + st.ph)));
-            if (st.star4) {
-              drawStar4(px, py, st.r * 2.4, al * 1.2, rgb);
-            } else {
-              ctx.beginPath();
-              ctx.arc(px, py, st.r, 0, Math.PI * 2);
-              ctx.fillStyle = "rgba(" + rgb + "," + al + ")";
-              ctx.fill();
-            }
+            if (st.star4) { drawStar4(px, py, st.r * 2.4, al * 1.2, rgb); }
+            else { ctx.beginPath(); ctx.arc(px, py, st.r, 0, Math.PI * 2); ctx.fillStyle = "rgba(" + rgb + "," + al + ")"; ctx.fill(); }
           }
           for (var j = sparkles.length - 1; j >= 0; j--) {
-            var sp = sparkles[j];
-            sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.04; sp.life -= 0.022;
+            var sp = sparkles[j]; sp.x += sp.vx; sp.y += sp.vy; sp.vy += 0.04; sp.life -= 0.022;
             if (sp.life <= 0) { sparkles.splice(j, 1); continue; }
             drawStar4(sp.x, sp.y, sp.size * sp.life, sp.life * 0.75, rgb);
           }
@@ -575,110 +668,81 @@
         requestAnimationFrame(tickAmbient);
       }
 
-      /* 3D 倾斜与青色高光 */
       function bindTilt(sel, maxDeg) {
         if (reduce || !window.matchMedia("(hover: hover)").matches) return;
         var deg = maxDeg || 5;
         document.querySelectorAll(sel).forEach(function (el) {
           el.addEventListener("pointermove", function (e) {
             var r = el.getBoundingClientRect();
-            var px = (e.clientX - r.left) / r.width;
-            var py = (e.clientY - r.top) / r.height;
+            var px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
             el.style.setProperty("--rx", ((0.5 - py) * deg * 2).toFixed(2) + "deg");
             el.style.setProperty("--ry", ((px - 0.5) * deg * 2).toFixed(2) + "deg");
             el.style.setProperty("--mx", (px * 100).toFixed(1) + "%");
             el.style.setProperty("--my", (py * 100).toFixed(1) + "%");
           });
           el.addEventListener("pointerleave", function () {
-            el.style.setProperty("--rx", "0deg");
-            el.style.setProperty("--ry", "0deg");
+            el.style.setProperty("--rx", "0deg"); el.style.setProperty("--ry", "0deg");
           });
         });
       }
       bindTilt("#phones-tilt", 4.5);
       bindTilt(".shot-box, .mood, .dl-card", 5);
 
-      /* 活体小獭 */
-      var hostFace = document.getElementById("host-face");
-      var hostSay = document.getElementById("host-say");
+      var hostFace = document.getElementById("host-face"), hostSay = document.getElementById("host-say");
       hostFace.src = exprUrl("grind");
       var POKES = [
-        ["happy", "新解锁的游戏徽章已经别在个人主页啦！"],
+        ["happy", "卡片工坊 2.1 可以把底部工具栏完全收起啦！"],
         ["sleepy", "接近今日时长上限时，我会温柔拍拍你。"],
-        ["grind", "这局打完就歇会儿吧，我帮你看着时间。"]
+        ["grind", "六星玩家 DNA 正在和你的 45 枚勋章同步共振。"]
       ];
       var pi = 0;
       document.getElementById("otter-host").addEventListener("click", function () {
         var it = POKES[pi++ % POKES.length];
-        hostFace.src = exprUrl(it[0]);
-        hostSay.textContent = it[1];
+        hostFace.src = exprUrl(it[0]); hostSay.textContent = it[1];
         if (window.gsap && !reduce) gsap.fromTo(hostFace, { scale: 0.86, rotate: -6 }, { scale: 1, rotate: 0, duration: 0.3, ease: "back.out(2)" });
       });
 
-      /* 试计一局 · 模拟开战计时体验 */
-      var playBtn = document.getElementById("play-sim");
-      var playLabel = document.getElementById("play-label");
-      var playClock = document.getElementById("play-clock");
-      var playFill = document.getElementById("play-fill");
+      var playBtn = document.getElementById("play-sim"), playLabel = document.getElementById("play-label"), playClock = document.getElementById("play-clock"), playFill = document.getElementById("play-fill");
       var simTimer = null, simSec = 0;
       if (playBtn) {
         playBtn.addEventListener("click", function () {
           if (simTimer) {
-            clearInterval(simTimer);
-            simTimer = null;
-            playBtn.classList.remove("active");
-            playLabel.textContent = "已存档";
-            hostFace.src = exprUrl("happy");
-            hostSay.textContent = "这一小局已收进藏品墙，记得喝口水！";
-            triggerSparkleBurst(18);
-            return;
+            clearInterval(simTimer); simTimer = null; playBtn.classList.remove("active"); playLabel.textContent = "已存档";
+            hostFace.src = exprUrl("happy"); hostSay.textContent = "这一小局已收进藏品墙，记得喝口水！"; triggerSparkleBurst(18); return;
           }
-          simSec = 0;
-          playBtn.classList.add("active");
-          playLabel.textContent = "计时中";
-          playClock.textContent = "00:00";
-          playFill.style.width = "8%";
-          hostFace.src = exprUrl("grind");
-          hostSay.textContent = "开战计时已开启，点击右侧可随时收工归档。";
+          simSec = 0; playBtn.classList.add("active"); playLabel.textContent = "计时中"; playClock.textContent = "00:00"; playFill.style.width = "8%";
+          hostFace.src = exprUrl("grind"); hostSay.textContent = "开战计时已开启，点击右侧可随时收工归档。";
           simTimer = setInterval(function () {
             simSec += 1;
-            var mm = String(Math.floor(simSec / 60)).padStart(2, "0");
-            var ss = String(simSec % 60).padStart(2, "0");
-            playClock.textContent = mm + ":" + ss;
+            playClock.textContent = String(Math.floor(simSec / 60)).padStart(2, "0") + ":" + String(simSec % 60).padStart(2, "0");
             playFill.style.width = Math.min(100, (simSec / 8) * 100) + "%";
             if (simSec >= 8) {
-              clearInterval(simTimer);
-              simTimer = null;
-              playBtn.classList.remove("active");
-              playLabel.textContent = "完成一局";
-              hostFace.src = exprUrl("happy");
-              hostSay.textContent = "高光时刻已落袋，徽章进度 +1！";
-              triggerSparkleBurst(22);
+              clearInterval(simTimer); simTimer = null; playBtn.classList.remove("active"); playLabel.textContent = "完成一局";
+              hostFace.src = exprUrl("happy"); hostSay.textContent = "高光时刻已落袋，徽章进度 +1！"; triggerSparkleBurst(22);
             }
           }, 1000);
         });
       }
 
-      /* 6 屏切换 */
-      var SHOTS = {
-        home: ["shots/home.webp", "今日概览与佩戴徽章", "今日游玩时长、最近游玩作品、佩戴徽章与本周曲线一屏呈现。"],
-        timer: ["shots/timer.webp", "专注开战计时", "长按开战即刻计时，接近上限时温和提醒，不强行弹窗扫兴。"],
-        film: ["shots/film.webp", "成片工坊 Studio 2.0", "多片段原生合成、节拍模板、音乐混音与片头片尾定制，回忆一键做成大片。"],
-        period: ["shots/period.webp", "周期回看与记忆章节", "按月与阶段自动归档高光时刻、游玩节奏与心情记录，随时翻阅。"],
-        achievements: ["shots/achievements.webp", "成就仪式与徽章陈列", "周挑战、里程碑解锁仪式与可佩戴徽章，记下每一次认真打完的局。"],
-        dna: ["shots/dna.webp", "你的专属游戏 DNA", "从本地游玩数据提炼偏好类型、高频时段与风格卡片，一键导出分享。"]
-      };
-      var shotImg = document.getElementById("shot-img"), shotTitle = document.getElementById("shot-title"), shotDesc = document.getElementById("shot-desc");
       document.querySelectorAll(".tab[data-shot]").forEach(function (tab) {
         tab.addEventListener("click", function () {
-          var s = SHOTS[tab.dataset.shot];
-          if (!s) return;
+          if (!SHOTS[tab.dataset.shot]) return;
+          activeShotKey = tab.dataset.shot;
           document.querySelectorAll(".tab[data-shot]").forEach(function (t) { t.classList.remove("on"); });
           tab.classList.add("on");
-          shotImg.src = mediaUrl(s[0]);
-          shotTitle.textContent = s[1];
-          shotDesc.textContent = s[2];
+          renderActiveShot();
           if (window.gsap && !reduce) gsap.fromTo(shotImg, { scale: 0.96, opacity: 0.65 }, { scale: 1, opacity: 1, duration: 0.28, ease: "power2.out" });
+        });
+      });
+
+      var promoVideo = document.getElementById("promo-video");
+      document.querySelectorAll(".chap[data-seek]").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          if (!promoVideo) return;
+          var t = parseFloat(btn.dataset.seek || "0");
+          promoVideo.currentTime = t;
+          var p = promoVideo.play();
+          if (p && p.catch) p.catch(function () {});
         });
       });
 
@@ -699,7 +763,7 @@
         gsap.matchMedia().add("(prefers-reduced-motion: no-preference)", function () {
           gsap.from(".hero-in", { y: 16, opacity: 0, duration: 0.5, stagger: 0.08, ease: "power3.out", clearProps: "transform,opacity" });
           if (window.ScrollTrigger) {
-            ScrollTrigger.batch(".mood, .dl-card", {
+            ScrollTrigger.batch(".pillar, .mood, .dl-card", {
               start: "top 88%", once: true,
               onEnter: function (b) { gsap.from(b, { y: 16, opacity: 0, duration: 0.48, stagger: 0.07, ease: "power3.out", clearProps: "transform,opacity" }); }
             });
