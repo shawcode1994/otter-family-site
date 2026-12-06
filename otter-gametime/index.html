@@ -220,22 +220,8 @@
     .shot-info h3 { margin: 0; color: var(--ink); font-size: 20px; }
     .shot-info p { margin: 10px 0 0; font-size: 14.5px; color: var(--body); }
 
-    .film-stage {
-      display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center;
-      max-width: 960px; margin: 0 auto;
-    }
-    .film-phone {
-      width: 300px; max-width: 100%; margin: 0 auto;
-      border-radius: 26px; overflow: hidden; border: 1px solid var(--line-hi);
-      background: #09080f; aspect-ratio: 9 / 16;
-    }
-    .film-phone video { width: 100%; height: 100%; display: block; object-fit: cover; }
-    .v2-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
-    .v2-card {
-      padding: 20px; border-radius: var(--r); background: var(--surface); border: 1px solid var(--line);
-    }
-    .v2-card strong { display: block; color: var(--ink); font-size: 15.5px; }
-    .v2-card p { margin: 8px 0 0; font-size: 13.5px; color: var(--body); }
+    .film-box { max-width: 960px; margin: 0 auto; border-radius: var(--r-lg); overflow: hidden; border: 1px solid var(--line); background: #09080f; }
+    .film-box video { width: 100%; display: block; }
     .moods { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 32px; }
     .mood {
       position: relative; overflow: hidden;
@@ -291,8 +277,7 @@
 
     @media (max-width: 860px) {
       .wrap { width: calc(100% - 32px); }
-      .hero-grid, .shot-panel, .dl-grid, .film-stage { grid-template-columns: 1fr; }
-      .v2-grid { grid-template-columns: 1fr; }
+      .hero-grid, .shot-panel, .dl-grid { grid-template-columns: 1fr; }
       .moods { grid-template-columns: 1fr 1fr; }
       .nav-links a:not(.btn) { display: none; }
       #changelog li { grid-template-columns: 1fr; gap: 6px; }
@@ -392,32 +377,12 @@
       <div class="wrap">
         <div class="sec-head">
           <div class="eyebrow">Promo &amp; Otter</div>
-          <h2 id="film-title">水獭游时 2.0：回忆一键做成大片。</h2>
+          <h2 id="film-title">看看小獭怎么陪你打游戏。</h2>
         </div>
-        <div class="film-stage">
-          <div class="film-phone">
-            <video controls playsinline preload="metadata" data-media="promo-v2.mp4" data-media-poster="poster-v2.jpg" src="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/promo-v2.mp4" poster="https://otter.oss-cn-beijing.aliyuncs.com/library/otter-gametime/poster-v2.jpg" width="1080" height="1920">
-              你的浏览器不支持内嵌视频，可以<a data-media="promo-v2.mp4">直接下载</a>观看。
-            </video>
-          </div>
-          <div class="v2-grid">
-            <div class="v2-card">
-              <strong>卡片工坊</strong>
-              <p>多版式分享卡与贴纸排版，记录更有纪念感。</p>
-            </div>
-            <div class="v2-card">
-              <strong>成片 Studio 2.0</strong>
-              <p>原生多片段拼接、节拍转场与 BGM 混音导出。</p>
-            </div>
-            <div class="v2-card">
-              <strong>分享 2.0</strong>
-              <p>适配 9:16、3:4 与 16:9 比例，文案与画幅一步到位。</p>
-            </div>
-            <div class="v2-card">
-              <strong>成就 2.0</strong>
-              <p>周挑战、解锁仪式与小獭装扮陈列，让陪伴看得见。</p>
-            </div>
-          </div>
+        <div class="film-box">
+          <video controls playsinline preload="metadata" data-media="promo.mp4" data-media-poster="poster.jpg" width="1920" height="1080">
+            你的浏览器不支持内嵌视频，可以<a data-media="promo.mp4">直接下载</a>观看。
+          </video>
         </div>
 
         <div class="moods">
