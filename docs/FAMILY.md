@@ -32,6 +32,22 @@ otter-library/private/                        ↔  library/private/
 
 同内容**硬链**，禁止再拷一份。不保留旧 `library/latest/` 或类型顶栏 `brand|media|badges|…`。
 
+### 截图真相源与商店图（全家族统一）
+
+所有 App 的原始无损真机截图只维护一份，统一落在 `otter-films/<app>/source/shots/<platform>/`，视频与商店宣传图共用，禁止在片子子目录或 App 仓里保留重复截图副本：
+
+| App | 原始截图真相源 | 商店图工作区 | 媒体库发布位置 |
+|-----|----------------|--------------|----------------|
+| `otter-gametime` | `otter-films/otter-gametime/source/shots/{iphone,iphone-duo}/` | `otter-films/otter-gametime/store-promo/` | `otter-library/otter-gametime/store/promo/` |
+| `otter-git` | `otter-films/otter-git/source/shots/macos/` | `otter-films/otter-git/store-promo/` | `otter-library/otter-git/store/promo/` |
+| `otter-tools` | `otter-films/otter-tools/source/shots/macos/` | `otter-films/otter-tools/store-promo/` | `otter-library/otter-tools/store/promo/` |
+| `otter-link` | `otter-films/otter-link/source/shots/{iphone,macos}/` | `otter-films/otter-link/store-promo/` | `otter-library/otter-link/store/promo/` |
+| `otter-days` | `otter-films/otter-days/source/shots/{iphone,iphone-duo}/` | `otter-films/otter-days/store-promo/` | `otter-library/otter-days/store/promo/` |
+
+- 视频工程通过相对软链直接引用 `source/shots/<platform>/`。
+- 商店宣传图脚本位于 `store-promo/`，输出到 `store-promo/out/` 后以硬链同步至 `otter-library/<app>/store/promo/`。
+- `otter-library/<app>/shots/` 仅保存压缩后的官网 WebP 展示图。
+
 ### 版本字段（勿混）
 
 | 字段 | 含义 | 谁涨 |
