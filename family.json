@@ -39,9 +39,9 @@
         "#E89B0C",
         "#FFD66B"
       ],
-      "latest": "3.2.4",
+      "latest": "3.2.5",
       "download": {
-        "version": "3.2.4",
+        "version": "3.2.5",
         "files": {
           "macos": "OtterGit-macos-arm64.dmg",
           "macos_zip": "OtterGit-macos-arm64.zip",
@@ -50,6 +50,12 @@
         }
       },
       "changelog": [
+        {
+          "version": "3.2.5",
+          "date": "2026-12-07",
+          "zh": "修复 macOS 跟随系统明暗主题实时同步；根治顶部状态栏弹窗卡住与底部浮层/右键菜单点击外部关不掉的问题；新增多 Worktree 拉取冲突提示与一键解决方案弹窗；修复 AI 小獭回执竞态并补齐范围 Diff、全文搜索、多仓库、Git 配置、标签详情与 3 套专项技能；全面升级水獭表情生命力、骨架屏、分割线持久化与键盘导航。",
+          "en": "Fixed real-time macOS follow-system light/dark sync; resolved menu bar popover freezes and click-outside dismissal bugs across popovers, hover cards, and context menus; added a multi-worktree pull conflict dialog with one-click remedies; fixed AI receipt refresh races and expanded AI tools (range diff, grep, multi-repo, git config, tag details, 3 new skills); upgraded otter vitality, skeletons, persisted split widths, and keyboard navigation."
+        },
         {
           "version": "3.2.4",
           "date": "2026-12-03",
