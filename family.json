@@ -39,9 +39,9 @@
         "#E89B0C",
         "#FFD66B"
       ],
-      "latest": "3.2.5",
+      "latest": "3.2.6",
       "download": {
-        "version": "3.2.5",
+        "version": "3.2.6",
         "files": {
           "macos": "OtterGit-macos-arm64.dmg",
           "macos_zip": "OtterGit-macos-arm64.zip",
@@ -50,6 +50,12 @@
         }
       },
       "changelog": [
+        {
+          "version": "3.2.6",
+          "date": "2026-12-10",
+          "zh": "历史提交记录行新增常驻等宽短哈希列，支持悬停提示完整哈希并一键点击复制。",
+          "en": "Added a permanent monospace short-hash column to history commit rows with full-hash hover tooltip and one-click copy."
+        },
         {
           "version": "3.2.5",
           "date": "2026-12-07",
